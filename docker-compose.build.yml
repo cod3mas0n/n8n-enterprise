@@ -1,0 +1,11 @@
+services:
+  n8n:
+    image: ${N8N_IMAGE_REPOSITORY:-registry.example.com/n8n-enterprise}:${N8N_IMAGE_TAG:-latest}
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        N8N_VERSION: ${N8N_VERSION:-3.6.5}
+        PNPM_VERSION: ${PNPM_VERSION:-12.4.2}
+        NODE_OPTIONS: ${BUILD_NODE_OPTIONS:---max-old-space-size=7168}
+        DEBIAN_FRONTEND: ${DEBIAN_FRONTEND:-noninteractive}

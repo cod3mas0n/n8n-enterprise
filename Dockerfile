@@ -3,12 +3,14 @@ FROM node:26.15.0-slim AS builder
 
 ARG N8N_VERSION=3.6.5
 ARG PNPM_VERSION=12.4.2
+ARG NODE_OPTIONS=--max-old-space-size=7168
 ARG DEBIAN_FRONTEND=noninteractive
 
 ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0 \
     PNPM_HOME=/usr/local/share/pnpm \
     PNPM_VERSION=${PNPM_VERSION} \
-    N8N_RELEASE_VERSION=${N8N_VERSION}
+    N8N_RELEASE_VERSION=${N8N_VERSION} \
+    NODE_OPTIONS=${NODE_OPTIONS}
 
 RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     --mount=type=cache,target=/var/lib/apt,sharing=locked \
