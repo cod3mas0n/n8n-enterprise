@@ -72,6 +72,32 @@ The Compose stack currently uses the configurable `POSTGRES_IMAGE` value from `.
 
 Keep the n8n main image, worker image, and task-runner image on compatible releases during an upgrade.
 
+## Production deployment
+
+The default `.env.sample` and Compose fallbacks are convenient for a local stack, not a production deployment. Before exposing the stack, review the following requirements.
+
+### Public URL and TLS
+
+Set the public values in `.env`:
+
+```dotenv
+N8N_SECURE_COOKIE=true
+N8N_HOST=n8n.example.com
+N8N_PROTOCOL=https
+N8N_EDITOR_BASE_URL=https://n8n.example.com/
+N8N_WEBHOOK_URL=https://n8n.example.com/
+N8N_SECURE_COOKIE=true
+N8N_PROXY_HOPS=1
+```
+
+`N8N_PROXY_HOPS=1` assumes exactly one reverse proxy in front of n8n. The proxy must forward `X-Forwarded-Proto`, `X-Forwarded-Host`, and `X-Forwarded-For`.
+
+Back up `N8N_ENCRYPTION_KEY` securely and separately from the database. Losing it makes encrypted credentials in the PostgreSQL database unrecoverable.
+
+### Licensing and patched builds
+
+`patch.sh` disables n8n license checks and forces Enterprise/unlimited feature behavior. This is a legal and compliance risk in production. Use a properly licensed n8n edition or obtain explicit legal approval before deploying a patched image.
+
 ## Data and operations
 
 Named volumes persist n8n data, PostgreSQL data, and Redis data. Back up the n8n and PostgreSQL volumes before upgrades or database maintenance. Inspect service logs with:

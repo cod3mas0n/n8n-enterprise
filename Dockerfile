@@ -44,11 +44,13 @@ RUN install -d -o node -g node /home/node/.n8n && \
    ln -s /usr/local/lib/node_modules/n8n/bin/n8n /usr/local/bin/n8n
 
 ARG N8N_VERSION=3.6.5
+ARG NODE_ENV=production
 
 ENV N8N_PORT=5678 \
     NODE_PATH=/usr/local/lib/node_modules \
     N8N_RELEASE_TYPE=stable \
-    N8N_VERSION=${N8N_VERSION}
+    N8N_VERSION=${N8N_VERSION} \
+    NODE_ENV=${NODE_ENV}
 
 VOLUME /home/node/.n8n
 
